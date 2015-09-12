@@ -33,7 +33,7 @@ Here is a basic configuration to run your WordPress website with Nginx with HTTP
             deny all;
         }
 
-        # Add Rocket-Nginx configuration
+        # Add Rocket-Nginx configuration (of course !!)
         include rocket-nginx/rocket-nginx.conf;
 
         # PHP handling with FPM
@@ -87,5 +87,26 @@ You will also need to add the following section:
 
 Note: you may need to alter your subdomain configuration to make it work.
 
-## Adding SSL support
-To de done...
+## Adding SSL support to your WordPress website with Nginx
+
+If you want your website to support SSL (HTTPS), you'll have a buy a SSL certificate and generate your private and public keys.  Once you're done, you will need to create a new configuration for your website as HTTP listens on port 80 and HTTPS listens on port 443.
+
+You can start by taking your default configuration and simply change the following lines:
+
+    server {
+        listen 443;
+
+        # SSL configuration
+        ssl on;
+        ssl_session_timeout 1d;
+        ssl_session_cache shared:SSL:50m;
+        ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+        ssl_ciphers EECDH+ECDSA+AESGCM:EECDH+aRSA+AESGCM:EECDH+ECDSA+SHA384:EECDH+ECDSA+SHA256:EECDH+aRSA+SHA384:EECDH+aRSA+SHA256:EECDH:EDH+aRSA:!$
+        ssl_prefer_server_ciphers on;
+
+        # SSL public and private keys
+        ssl_certificate /srv/ssl/www.mysite.com.pem;
+        ssl_certificate_key /srv/ssl/www.mysite.com.key;
+
+        # Basic configuration from previous section goes here...
+    }
