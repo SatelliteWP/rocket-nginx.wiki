@@ -2,7 +2,7 @@ You have a WordPress website and would like to switch to a Nginx web server. Goo
 
 As you may know, you cannot use a `.htaccess` file in Nginx. The `.htaccess` file only works with Apache.
 
-## Creating a Nginx configuration for WordPress
+## Creating a basic Nginx configuration for WordPress
 
 Here is a basic configuration to run your WordPress website with Nginx with HTTP:
 
@@ -11,7 +11,7 @@ Here is a basic configuration to run your WordPress website with Nginx with HTTP
         listen 80;
         server_name mysite.com www.mysite.com;
 
-        # Logs (acces et erreurs)
+        # Logs (access et errors)
         access_log /home/mysite.com/logs/nginx/access-https.log;
         error_log /home/mysite.com/logs/nginx/error-https.log;
 
@@ -49,8 +49,44 @@ Here is a basic configuration to run your WordPress website with Nginx with HTTP
 
 ## Redirection to www
 
-Let's say you want redirect `mysite.com` to `www.mysite.com`
+Let's say you want redirect `mysite.com` to `www.mysite.com`, you will need to edit this line from the Basic Configuration
+
+    server_name mysite.com www.mysite.com;
+
+to
+
+    server_name www.mysite.com;
+
+You will also need to add the following section:
+
+    server {
+            listen 80;
+            server_name     mysite.com;
+            return          301 http://www.mysite.com$request_uri;
+    }
+
+Note: you may need to alter your subdomain configuration to make it work.
+
 
 ## Redirection to non-www
+
+Let's say you want redirect `mysite.com` to `www.mysite.com`, you will need to edit this line from the Basic Configuration.
+
+    server_name mysite.com www.mysite.com;
+
+to
+
+    server_name mysite.com;
+
+You will also need to add the following section:
+
+    server {
+            listen 80;
+            server_name     www.mysite.com;
+            return          301 http://mysite.com$request_uri;
+    }
+
+Note: you may need to alter your subdomain configuration to make it work.
+
 ## Adding SSL support
-## Adding multisite support
+To de done...
