@@ -33,8 +33,7 @@ Here is a basic configuration to run your WordPress website with Nginx with HTTP
             deny all;
         }
 
-        # Ajout de fichiers pour WordPress
-        include wordpress/wp-restrictions.conf;
+        # Add Rocket-Nginx configuration
         include rocket-nginx/rocket-nginx.conf;
 
         # PHP handling with FPM
