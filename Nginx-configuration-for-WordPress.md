@@ -110,3 +110,5 @@ You can start by taking your default configuration and simply change the followi
 
         # Basic configuration from previous section goes here...
     }
+
+For more information, you can check [Configuring HTTPS servers](http://nginx.org/en/docs/http/configuring_https_servers.html) and [Module ngx_http_ssl_module](http://nginx.org/en/docs/http/ngx_http_ssl_module.html) directly from Nginx website
