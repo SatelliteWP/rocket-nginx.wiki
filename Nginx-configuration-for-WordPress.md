@@ -48,7 +48,7 @@ Here is a basic configuration to run your WordPress website with Nginx with HTTP
 
 ## Redirection to www
 
-Let's say you want redirect `mysite.com` to `www.mysite.com`, you will need to edit this line from the Basic Configuration
+Let's say you want to redirect `mysite.com` to `www.mysite.com`, you will need to edit this line from the Basic Configuration
 
     server_name mysite.com www.mysite.com;
 
@@ -69,7 +69,7 @@ Note: you may need to alter your subdomain configuration to make it work.
 
 ## Redirection to non-www
 
-Let's say you want redirect `mysite.com` to `www.mysite.com`, you will need to edit this line from the Basic Configuration.
+Let's say you want to redirect `www.mysite.com` to `mysite.com`, you will need to edit this line from the Basic Configuration.
 
     server_name mysite.com www.mysite.com;
 
