@@ -34,7 +34,7 @@ Here is a basic configuration to run your WordPress website with Nginx with HTTP
         }
 
         # Add Rocket-Nginx configuration (of course !!)
-        include rocket-nginx/rocket-nginx.conf;
+        include rocket-nginx/default.conf;
 
         # PHP handling with FPM
         location ~ \.php$ {
