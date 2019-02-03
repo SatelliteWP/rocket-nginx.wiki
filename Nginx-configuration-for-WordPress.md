@@ -2,7 +2,16 @@ You have a WordPress website and would like to switch to a Nginx web server. Goo
 
 As you may know, you cannot use a `.htaccess` file in Nginx. The `.htaccess` file only works with Apache.
 
-## Creating a basic Nginx configuration for WordPress
+This document will help you accomplish one of these tasks:
+
+- [Creating a basic Nginx configuration for WordPress](#basic)
+- [Creating a Nginx configuration for WordPress Multisite (subdomains)](#subdomains)
+- [Creating a Nginx configuration for WordPress Multisite (subdirectories)](#subdir)
+- [Redirection to www](#www)
+- [Redirection to non-www](#non-www)
+- [Adding SSL support to your WordPress website with Nginx](#ssl)
+
+## <a name='basic'>Creating a basic Nginx configuration for WordPress</a>
 
 Here is a basic configuration to run your WordPress website with Nginx with HTTP:
 
@@ -46,7 +55,58 @@ Here is a basic configuration to run your WordPress website with Nginx with HTTP
         }
     }
 
-## Redirection to www
+## <a name='subdomains'>Creating a Nginx configuration for WordPress Multisite (subdomains)</a>
+
+See section [Creating a basic Nginx configuration for WordPress](#basic)
+
+
+## <a name='subdir'>Creating a Nginx configuration for WordPress Multisite (subdirectories)</a>
+
+    # WordPress website: mysite.com and www.mysite.com
+    server {
+        listen 80;
+        server_name mysite.com www.mysite.com;
+
+        # Logs (access et errors)
+        access_log /home/mysite.com/logs/nginx/access-https.log;
+        error_log /home/mysite.com/logs/nginx/error-https.log;
+
+        # Root folder
+        root /home/mysite.com/www;
+
+        # Default file
+        index index.php;
+
+	if (!-e $request_filename) {
+		rewrite /wp-admin$ $scheme://$host$uri/ permanent;
+		rewrite ^(/[^/]+)?(/wp-.*) $2 last;
+		rewrite ^(/[^/]+)?(/.*\.php) $2 last;
+	}
+
+        location / {
+            try_files $uri $uri/ /index.php?$args;
+        }
+        
+        # Deny files starting with a . (dot)
+        location ~ /\. {
+            deny all;
+        }
+
+        # Add Rocket-Nginx configuration (of course !!)
+        include rocket-nginx/default.conf;
+
+        # PHP handling with FPM
+        location ~ \.php$ {
+            try_files $uri =404;
+            fastcgi_pass unix:/var/run/php5-fpm.mysite.com.sock;
+            fastcgi_index index.php;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            include fastcgi_params;
+        }
+    }
+
+
+## <a name='www'>Redirection to www</a>
 
 Let's say you want to redirect `mysite.com` to `www.mysite.com`, you will need to edit this line from the Basic Configuration
 
@@ -67,7 +127,7 @@ You will also need to add the following section:
 Note: you may need to alter your subdomain configuration to make it work.
 
 
-## Redirection to non-www
+## <a name='non-www'>Redirection to non-www</a>
 
 Let's say you want to redirect `www.mysite.com` to `mysite.com`, you will need to edit this line from the Basic Configuration.
 
@@ -87,7 +147,7 @@ You will also need to add the following section:
 
 Note: you may need to alter your subdomain configuration to make it work.
 
-## Adding SSL support to your WordPress website with Nginx
+## <a name='ssl'>Adding SSL support to your WordPress website with Nginx</a>
 
 If you want your website to support SSL (HTTPS), you'll have a buy a SSL certificate and generate your private and public keys.  Once you're done, you will need to create a new configuration for your website as HTTP listens on port 80 and HTTPS listens on port 443.
 
